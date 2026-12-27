@@ -13,13 +13,14 @@
   document.documentElement.dataset.theme = theme;
 
   document.addEventListener('DOMContentLoaded', () => {
+    const english = document.documentElement.lang === 'en';
     const control = document.createElement('label');
     control.className = 'theme-switcher';
     control.innerHTML = `
-      <span>Tema</span>
-      <select aria-label="Scegli il tema">
-        <option value="dark">Scuro</option>
-        <option value="light">Bianco</option>
+      <span>${english ? 'Theme' : 'Tema'}</span>
+      <select aria-label="${english ? 'Choose a theme' : 'Scegli il tema'}">
+        <option value="dark">${english ? 'Dark' : 'Scuro'}</option>
+        <option value="light">${english ? 'Light' : 'Bianco'}</option>
       </select>
     `;
 

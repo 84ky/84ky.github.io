@@ -747,6 +747,173 @@ figcaption {
   color: var(--text);
 }
 
+/* REQUEST A REVIEW */
+.review-page {
+  padding: clamp(52px, 8vw, 110px) clamp(23px, 7vw, 115px) 90px;
+  color-scheme: dark;
+}
+html[data-theme='light'] .review-page {
+  color-scheme: light;
+}
+.review-heading {
+  margin-bottom: 36px;
+}
+.review-heading h1 {
+  font-size: clamp(40px, 6.5vw, 88px);
+  line-height: 1.05;
+}
+.review-heading p {
+  max-width: 65ch;
+  margin-top: 24px;
+  color: var(--muted);
+}
+.review-fields,
+.review-privacy {
+  max-width: 720px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.review-fields,
+.review-grid {
+  display: grid;
+  gap: 20px;
+}
+.review-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(210px, 45%)), 1fr));
+}
+.review-field,
+.review-filename {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.review-field :is(input, select, textarea),
+.review-upload {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--muted);
+  border: 1px solid color-mix(in srgb, var(--muted) 80%, var(--panel));
+  border-radius: 0;
+  padding: 8px 10px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+.review-field textarea {
+  resize: vertical;
+}
+.review-upload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.review-upload:focus-within {
+  outline: 2px solid var(--lilac);
+  outline-offset: 5px;
+}
+.review-upload input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.review-upload-button {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border: 1px solid currentColor;
+  color: var(--lilac);
+}
+.review-help,
+.review-pdf-status,
+.review-privacy p,
+#review-submit-status {
+  font-size: 13px;
+}
+.review-help,
+.review-privacy p {
+  color: var(--muted);
+}
+.review-pdf-status,
+#review-submit-status {
+  color: var(--lilac);
+}
+.review-pdf-status:empty,
+#review-submit-status:empty {
+  margin-top: -6px;
+}
+.review-filename {
+  border-left: 2px solid var(--lilac);
+  padding: 8px 14px;
+  background: var(--panel);
+}
+.review-filename output {
+  color: var(--lilac);
+  overflow-wrap: anywhere;
+}
+.review-privacy-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+}
+.review-privacy-check input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 3px 0 0;
+  accent-color: var(--lilac);
+}
+.review-actions {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+.review-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--lilac);
+  border-radius: 0;
+  padding: 8px 14px;
+  background: var(--lilac);
+  color: var(--bg);
+  font: inherit;
+  cursor: pointer;
+}
+.review-button:hover,
+#review-retry {
+  background: transparent;
+  color: var(--lilac);
+}
+.review-button:disabled {
+  border-color: var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  cursor: default;
+}
+.review-privacy {
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.review-privacy h2 {
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+.review-privacy a {
+  color: var(--lilac);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 /* 07. MOBILE — la colonna diventa una barra superiore */
 @media (max-width: 760px) {
   :root {
@@ -810,6 +977,15 @@ figcaption {
   }
   .page {
     margin-left: 0;
+  }
+  .review-page {
+    min-height: 0;
+    padding-bottom: 32px;
+  }
+  .review-page ~ .theme-switcher {
+    position: static;
+    width: fit-content;
+    margin: 0 23px 20px auto;
   }
   .about-grid {
     grid-template-columns: 1fr;

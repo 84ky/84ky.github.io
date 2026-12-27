@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Submit an academic paper or thesis for review." />
+    <meta name="theme-color" content="#0c0c0f" />
+    <title>Request a review — Michele Lorusso</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/request-a-review.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="sidebar">
+      <a class="site-name" href="index.html">
+        Michele
+        <br />
+        Lorusso
+      </a>
+      <p class="site-role">Sound &amp; visual artist</p>
+      <nav aria-label="Main navigation">
+        <a href="index.html">About</a>
+        <a href="works.html">Works</a>
+        <a href="events.html">Events</a>
+        <a href="blog.html">Blog</a>
+        <a href="request-a-review.html" aria-current="page">Request a review</a>
+      </nav>
+      <footer class="sidebar-footer">
+        <p class="sidebar-meta">
+          Bari, Italy
+          <br />
+          © 2026 Michele Lorusso
+        </p>
+        <div class="social-links" aria-label="Social links">
+          <a
+            href="https://www.instagram.com/sudo.ml/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Michele Lorusso on Instagram"
+            title="Instagram"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.4" cy="6.6" r="1" class="fill" />
+            </svg>
+          </a>
+          <a
+            href="https://orcid.org/0009-0003-5838-8036"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Michele Lorusso on ORCID"
+            title="ORCID"
+          >
+            <span class="orcid-mark" aria-hidden="true">iD</span>
+          </a>
+        </div>
+      </footer>
+    </aside>
+    <main id="main" class="page review-page" tabindex="-1">
+      <header class="review-heading">
+        <h1>Request a review</h1>
+        <p>
+          Use the form below to submit an academic paper or thesis for review. Please
+          provide the requested information and upload your document in PDF format.
+        </p>
+      </header>
+
+      <noscript><p>Enable JavaScript to validate and submit your PDF.</p></noscript>
+      <form
+        id="review-form"
+        action="https://formsubmit.co/michele.lorusso@studenti.consba.it"
+        method="post"
+        enctype="multipart/form-data"
+        target="_blank"
+        rel="noopener"
+      >
+        <input
+          type="hidden"
+          name="_next"
+          value="https://84ky.github.io/document-submitted.html"
+        />
+        <input type="hidden" name="_subject" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="Generated filename" />
+        <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" />
+
+        <fieldset id="review-fields" class="review-fields" disabled>
+          <p class="review-help">Fields marked with * are required.</p>
+
+          <div class="review-grid">
+            <div class="review-field">
+              <label for="review-first-name">First name <span aria-hidden="true">*</span></label>
+              <input
+                id="review-first-name"
+                name="First name"
+                type="text"
+                autocomplete="given-name"
+                required
+              />
+            </div>
+            <div class="review-field">
+              <label for="review-last-name">Last name <span aria-hidden="true">*</span></label>
+              <input
+                id="review-last-name"
+                name="Last name"
+                type="text"
+                autocomplete="family-name"
+                required
+              />
+            </div>
+            <div class="review-field">
+              <label for="review-type">Document type <span aria-hidden="true">*</span></label>
+              <select id="review-type" name="Document type" required>
+                <option value="PAPER">Paper</option>
+                <option value="TESI">Thesis</option>
+              </select>
+            </div>
+            <div class="review-field">
+              <label for="review-date">Document date <span aria-hidden="true">*</span></label>
+              <input id="review-date" name="Document date" type="date" required />
+            </div>
+          </div>
+
+          <div class="review-field">
+            <label for="review-notes">Notes</label>
+            <textarea id="review-notes" name="Notes" rows="4"></textarea>
+          </div>
+          <div class="review-field">
+            <label for="review-pdf">Upload PDF <span aria-hidden="true">*</span></label>
+            <div class="review-upload">
+              <input
+                id="review-pdf"
+                name="attachment"
+                type="file"
+                accept=".pdf,application/pdf"
+                aria-describedby="review-pdf-help review-pdf-status"
+                required
+              />
+              <span class="review-upload-button" aria-hidden="true">Choose PDF</span>
+              <span id="review-selected-file" aria-hidden="true">No file selected</span>
+            </div>
+            <p id="review-pdf-help" class="review-help">One PDF, up to 10 MB.</p>
+            <p id="review-pdf-status" class="review-pdf-status" aria-live="polite"></p>
+          </div>
+
+          <div class="review-filename">
+            <label for="review-filename">Generated filename</label>
+            <output
+              id="review-filename"
+              for="review-first-name review-last-name review-type review-date"
+            >
+              Enter your name and document date to preview the filename.
+            </output>
+          </div>
+
+          <label class="review-privacy-check">
+            <input
+              id="review-privacy"
+              type="checkbox"
+              aria-describedby="review-privacy-notice"
+              required
+            />
+            <span>I have read the privacy notice. <span aria-hidden="true">*</span></span>
+          </label>
+
+          <div class="review-actions">
+            <button type="submit" class="review-button" aria-describedby="review-submit-help">
+              Submit document
+            </button>
+            <p id="review-submit-help" class="review-help">
+              FormSubmit opens in a new tab. Your entries stay here if you need to retry.
+            </p>
+            <p id="review-submit-status" role="status"></p>
+            <button type="button" class="review-button" id="review-retry" hidden>
+              Enable retry
+            </button>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="review-privacy" aria-labelledby="review-privacy-title">
+        <h2 id="review-privacy-title">Privacy notice</h2>
+        <p id="review-privacy-notice">
+          Your form entries and PDF are sent through FormSubmit to Michele Lorusso’s
+          email inbox to handle your review request. FormSubmit uses Google reCAPTCHA
+          for spam protection. For details on the service, see the
+          <a href="https://formsubmit.co/privacy.pdf">FormSubmit privacy policy</a>.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
