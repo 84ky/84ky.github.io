@@ -1,13 +1,13 @@
 (() => {
-  const maxPdfSize = 10_000_000;
+  const maxPdfSize = 5_000_000;
   const pdfSignature = [0x25, 0x50, 0x44, 0x46, 0x2d]; // %PDF-
   const form = document.getElementById('review-form');
   const fields = document.getElementById('review-fields');
-  const firstName = form.elements.namedItem('First name');
-  const lastName = form.elements.namedItem('Last name');
-  const documentType = form.elements.namedItem('Document type');
-  const documentDate = form.elements.namedItem('Document date');
-  const upload = form.elements.namedItem('attachment');
+  const firstName = document.getElementById('review-first-name');
+  const lastName = document.getElementById('review-last-name');
+  const documentType = document.getElementById('review-type');
+  const documentDate = document.getElementById('review-date');
+  const upload = document.getElementById('review-pdf');
   const selectedFile = document.getElementById('review-selected-file');
   const privacy = document.getElementById('review-privacy');
   const preview = document.getElementById('review-filename');
@@ -15,6 +15,17 @@
   const submitButton = form.querySelector('button[type="submit"]');
   const submitStatus = document.getElementById('review-submit-status');
   const retryButton = document.getElementById('review-retry');
+  const honeypot = document.getElementById('review-website');
+  const subject = document.getElementById('review-subject');
+  const filenameField = document.getElementById('review-filename-field');
+  const captchaAnswer = document.getElementById('input_16');
+  const captchaImage = document.getElementById('input_16_captcha');
+  const captchaId = document.getElementById('input_16_captcha_id');
+  const captchaReload = document.getElementById('review-captcha-reload');
+  const captchaStatus = document.getElementById('review-captcha-status');
+  const hasEndpoint = Boolean(
+    form.getAttribute('action') && form.elements.namedItem('formID').value,
+  );
 
   const requiredMessages = new Map([
     [firstName, 'Enter your first name.'],
@@ -23,9 +34,11 @@
     [documentDate, 'Enter a valid document date.'],
     [upload, 'Select one PDF to upload.'],
     [privacy, 'Confirm that you have read the privacy notice.'],
+    [captchaAnswer, 'Enter the verification code shown above.'],
   ]);
   let validatedPdf = null;
   let fileSelection = 0;
+  let captchaLoadTimeout;
 
   function localDateValue() {
     const today = new Date();
@@ -77,7 +90,7 @@
       return 'The selected file type must be application/pdf.';
     }
     if (file.size === 0) return 'The selected PDF is empty.';
-    if (file.size > maxPdfSize) return 'The PDF must be 10 MB or smaller.';
+    if (file.size > maxPdfSize) return 'The PDF must be 5 MB or smaller.';
 
     const header = new Uint8Array(await file.slice(0, pdfSignature.length).arrayBuffer());
     if (!pdfSignature.every((byte, index) => byte === header[index])) {
@@ -92,6 +105,40 @@
     else upload.removeAttribute('aria-invalid');
     pdfStatus.textContent = message;
   }
+
+  function showCaptchaLoadError() {
+    clearTimeout(captchaLoadTimeout);
+    captchaStatus.textContent = 'The verification code could not be loaded. Try New code.';
+  }
+
+  function loadCaptcha() {
+    clearTimeout(captchaLoadTimeout);
+    captchaId.value = '';
+    captchaAnswer.value = '';
+    captchaAnswer.setCustomValidity('');
+    captchaImage.hidden = true;
+    captchaImage.removeAttribute('src');
+    captchaStatus.textContent = 'Loading verification code…';
+
+    if (typeof window.JotForm?.initCaptcha !== 'function') {
+      showCaptchaLoadError();
+      return;
+    }
+
+    // Load the provider's challenge and its matching ID for the native POST.
+    window.JotForm.initCaptcha(captchaAnswer.id);
+    captchaLoadTimeout = setTimeout(showCaptchaLoadError, 10_000);
+  }
+
+  captchaImage.addEventListener('load', () => {
+    if (!captchaId.value) return;
+    clearTimeout(captchaLoadTimeout);
+    captchaImage.hidden = false;
+    captchaStatus.textContent = '';
+  });
+  captchaImage.addEventListener('error', showCaptchaLoadError);
+  captchaReload.addEventListener('click', loadCaptcha);
+  captchaAnswer.addEventListener('input', () => captchaAnswer.setCustomValidity(''));
 
   upload.addEventListener('change', async () => {
     const selection = ++fileSelection;
@@ -141,8 +188,14 @@
   privacy.addEventListener('change', () => privacy.setCustomValidity(''));
 
   form.addEventListener('submit', (event) => {
-    if (submitButton.disabled) {
+    if (submitButton.disabled || honeypot.value) {
       event.preventDefault();
+      return;
+    }
+    if (!captchaId.value || captchaImage.hidden || !captchaImage.naturalWidth) {
+      event.preventDefault();
+      captchaStatus.textContent = 'Load a verification code before submitting.';
+      captchaReload.focus();
       return;
     }
 
@@ -178,22 +231,27 @@
       return;
     }
 
-    form.elements.namedItem('_subject').value = filename.slice(0, -4);
-    form.elements.namedItem('Generated filename').value = filename;
+    subject.value = filename.slice(0, -4);
+    filenameField.value = filename;
     submitButton.disabled = true;
     submitStatus.textContent =
-      'Check the FormSubmit tab for the result. If the tab did not open or shows an error, enable a retry.';
+      'Check the Jotform tab for the result. If the tab did not open or shows an error, enable a retry.';
     retryButton.hidden = false;
   });
 
   retryButton.addEventListener('click', () => {
     submitStatus.textContent = '';
     submitButton.disabled = false;
-    submitButton.focus();
+    loadCaptcha();
+    captchaAnswer.focus();
     retryButton.hidden = true;
   });
 
   documentDate.value ||= localDateValue();
   updateFilename();
+  document.getElementById('review-availability').hidden = hasEndpoint;
+  document.getElementById('review-submit-help').hidden = !hasEndpoint;
+  submitButton.disabled = !hasEndpoint;
   fields.disabled = false;
+  if (hasEndpoint) loadCaptcha();
 })();

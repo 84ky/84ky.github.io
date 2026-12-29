@@ -2,143 +2,106 @@
 
 ## Architettura
 
-Il modulo è una pagina statica che usa HTML, CSS e JavaScript senza build. La data
-iniziale è quella locale del browser. L’anteprima si aggiorna durante la
-compilazione e usa la data selezionata. Nome e cognome vengono normalizzati
-solo per il nome del file, mentre il corpo dell’e-mail mantiene i valori
-inseriti. I tipi Paper, Thesis, Journal, Article e Abstract sono trasmessi come
-`PAPER`, `TESI`, `JOURNAL`, `ARTICLE` e `ABSTRACT`. Lo stesso valore
-compare all’inizio del nome del PDF e dell’oggetto dell’e-mail.
+Il modulo è ospitato su GitHub Pages. JavaScript inizializza la data locale,
+aggiorna l’anteprima del nome e valida un singolo PDF fino a 5.000.000 byte.
+I controlli verificano estensione, MIME quando disponibile, dimensione e firma
+iniziale. L’allegato viene rinominato con File e DataTransfer, mantenendo
+gli stessi byte. Il browser invia il PDF rinominato e i campi del modulo in
+un POST nativo multipart/form-data a Jotform.
 
-Il browser verifica che sia selezionato un solo PDF, controlla il nome, il tipo
-MIME quando disponibile, i primi cinque byte e la dimensione, fino a
-10.000.000 byte. JavaScript usa `File` e `DataTransfer` per sostituire
-l’allegato con una copia dagli stessi byte. Il browser invia il modulo con un
-POST nativo `multipart/form-data`. FormSubmit riceve il PDF nel campo
-`attachment`, l’oggetto in `_subject` e i sei valori da mostrare nel corpo
-dell’e-mail. Sono configurati il campo honeypot `_honey` e il CAPTCHA
-predefinito del servizio.
+Paper, Thesis, Journal, Article e Abstract usano rispettivamente i prefissi
+PAPER, TESI, JOURNAL, ARTICLE e ABSTRACT. Nome e cognome sono normalizzati
+solo per il nome del PDF e l’oggetto dell’e-mail. Il corpo dell’e-mail usa i
+valori inseriti. Jotform riceve separatamente il nome del PDF e l’oggetto
+senza estensione.
 
-Il POST apre una nuova scheda per FormSubmit e per il successivo reindirizzamento.
-La scheda originale conserva in memoria i campi e il PDF e disabilita il pulsante
-di invio. Se la nuova scheda non si apre o il servizio mostra un errore,
-**Enable retry** riabilita **Submit document**. Il modulo non salva i documenti
-nel browser o nel repository. Il selettore del tema usa la preferenza del sito
-già memorizzata dal browser.
+La richiesta si apre in una nuova scheda. Se il servizio mostra un errore,
+la scheda originale conserva i campi e il PDF in memoria. **Enable retry**
+riabilita l’invio e carica un nuovo codice di verifica senza richiedere un
+nuovo caricamento del documento.
 
-## File
+## Configurazione di Jotform
 
-- `request-a-review.html` contiene il modulo, la configurazione di FormSubmit e
-  l’informativa.
-- `js/request-a-review.js` inizializza la data e gestisce anteprima,
-  validazione, rinominazione e ripetizione dell’invio.
-- `document-submitted.html` è la pagina statica di conferma.
-- `css/style.css` contiene gli stili del modulo e della conferma.
-- `js/theme.js` mostra il selettore del tema in inglese nelle pagine inglesi.
-- `index.html`, `works.html`, `events.html`, `blog.html`, `bio.html`,
-  `commissions.html`, `research.html`, `project-01.html`, `project-02.html`
-  e `project-03.html` includono il link nel menu principale.
+Il sito è collegato a un modulo Jotform Classic. L’action, il formID e i nomi
+dei campi nell’HTML provengono dal modulo collegato. Se il modulo viene
+sostituito, esporta nuovamente **Publish → Embed → Source Code** e aggiorna
+questi valori, mantenendo gli ID HTML usati dallo script.
 
-## Pubblicazione e attivazione
+| Campo | Tipo e configurazione in Jotform |
+| --- | --- |
+| First name, Last name | Due campi Short Text obbligatori |
+| Document type | Dropdown obbligatorio con PAPER, TESI, JOURNAL, ARTICLE e ABSTRACT. Sul sito restano visibili le etichette inglesi |
+| Document date | Short Text obbligatorio che riceve la data in formato YYYY-MM-DD dal selettore del sito |
+| Notes | Long Text facoltativo |
+| Upload PDF | Un file, estensione PDF, dimensione massima di 5.000 KB e campo obbligatorio |
+| I have read the privacy notice. | Casella obbligatoria di presa visione |
+| Generated filename, Review subject | Due campi Short Text nascosti con i valori calcolati dal sito |
+| CAPTCHA Verification | JotCAPTCHA obbligatorio, integrato nel sito con gli script del modulo Classic |
 
-1. Verifica gli aspetti di privacy elencati sotto prima di aprire il modulo al
-   pubblico. Pubblica i file dalla sorgente configurata in **Settings → Pages**.
-   Il repository `84ky/84ky.github.io` identifica un sito utente alla radice.
-   Visita la pagina pubblicata e verifica l’URL indicato in Pages.
-2. Controlla che `_url` contenga l’indirizzo pubblico del modulo
-   (`https://84ky.github.io/request-a-review.html`) e che `_next` punti a
-   `https://84ky.github.io/document-submitted.html`. Il campo `_url` comunica
-   a FormSubmit il percorso completo anche quando il browser trasmette solo
-   il dominio nell’header `Referer`. Se cambia il dominio o il percorso di
-   pubblicazione, aggiorna entrambi i campi con gli URL pubblici completi.
-3. Apri **Request a review** dal sito pubblicato e invia un PDF fittizio privo
-   di dati reali. Completa il CAPTCHA se richiesto. Se il modulo richiede
-   l’attivazione, apri il messaggio ricevuto da FormSubmit nella casella
-   `michele.lorusso@studenti.consba.it` e segui il collegamento di conferma.
-   Controlla anche la cartella spam. Dopo l’attivazione ripeti l’invio con un
-   PDF fittizio. Il servizio non conserva gli allegati degli invii che
-   precedono l’attivazione.
+La notifica Jotform è configurata per michele.lorusso@studenti.consba.it.
+L’oggetto usa **Review subject** e il corpo contiene i campi della richiesta.
+**Send File Uploads as Attachments** è attivo. **Attach PDF**, che genererebbe
+un secondo allegato con i dati del modulo, resta disattivato.
 
-[Documentazione FormSubmit](https://formsubmit.co/documentation) ·
-[Guida FormSubmit](https://formsubmit.co/help) ·
-[GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+### Pagina di conferma
 
-### Errore HTTP 500
+Dopo l’invio Jotform mostra **Document submitted**, il messaggio di conferma
+e il pulsante **Back to homepage**. Per mostrare la pagina statica del sito
+al posto della conferma ospitata, apri il builder e in **Settings →
+Thank You Page** configura il reindirizzamento a
+https://84ky.github.io/document-submitted.html. Usa il reindirizzamento
+normale senza abilitare l’inoltro dei dati alla pagina di conferma.
+[Builder di Request a review](https://www.jotform.com/build/263623252236049)
 
-Per provare l’invio, apri la [pagina pubblica di Request a review](https://84ky.github.io/request-a-review.html),
-compila il modulo con dati fittizi, allega un PDF di prova e usa
-**Submit document**. Il browser invia il POST multipart all’indirizzo
-configurato in `action`. Aprire `action` dalla barra degli indirizzi genera
-una richiesta GET. La pagina **Form should POST** di FormSubmit invita a
-usare il modulo per provare l’invio.
+### CAPTCHA e pubblicazione
 
-Se il 500 compare dopo **Submit document**, torna alla scheda del modulo. I
-dati e il PDF sono ancora disponibili. In caso di errore persistente durante
-il POST o il CAPTCHA, segnala a FormSubmit l’URL pubblico del modulo, l’ora
-e la fase in cui compare l’errore. Usa dati fittizi per riprodurlo.
-[Supporto FormSubmit](https://formsubmit.co/support)
+Il sito carica il codice di verifica dagli script Jotform. **New code** carica
+una nuova sfida. Il browser invia il codice digitato e l’identificativo della
+sfida con il PDF. Jotform verifica la risposta. Il sito include anche
+il campo honeypot. Se il campo CAPTCHA viene sostituito nel builder,
+aggiorna gli attributi del campo e gli script usando l’esportazione Classic.
 
-### Uso dell’identificativo anonimo
+Verifica le impostazioni di privacy e prova il flusso con un PDF fittizio
+prima di accettare richieste reali su GitHub Pages.
 
-La conferma di FormSubmit fornisce un identificativo pubblico per l’endpoint.
-Nel solo attributo `action` del modulo in `request-a-review.html`, sostituisci
-`https://formsubmit.co/michele.lorusso@studenti.consba.it` con
-`https://formsubmit.co/IDENTIFICATIVO`, usando il valore ricevuto. Pubblica la
-modifica e ripeti il test con un PDF fittizio. L’identificativo evita di
-esporre l’indirizzo nell’HTML pubblicato dopo la sostituzione. L’indirizzo può
-restare visibile nella cronologia Git e in questo documento.
+[Esportazione HTML Jotform](https://www.jotform.com/help/104-how-to-get-the-full-source-code-of-your-form/) ·
+[Caricamento file](https://www.jotform.com/help/332-how-to-create-file-upload-forms/) ·
+[Allegati alle e-mail](https://www.jotform.com/help/all-about-jotform-attachments/) ·
+[CAPTCHA](https://www.jotform.com/help/how-to-prevent-spam-form-submissions/) ·
+[Pagina di conferma](https://www.jotform.com/help/38-redirecting-users-to-a-different-page/)
 
-### Verifica della consegna
+## Verifica della consegna
 
-1. Inserisci `Mario` come nome, `De Luca` come cognome, **Thesis** come tipo
-   e `2026-12-27` come data. Allega un PDF fittizio con un nome iniziale
-   diverso, per esempio `sample.PDF`. Verifica l’anteprima
-   `TESI_DeLucaMario_20261227.pdf`.
-2. Spunta la casella dell’informativa, invia e completa il CAPTCHA se compare.
-   Verifica che il servizio reindirizzi a **Document submitted** e che
-   **Back to homepage** apra la homepage.
-3. Apri l’e-mail ricevuta. Verifica l’oggetto `TESI_DeLucaMario_20261227`, i
-   campi del modulo e il nome nel corpo. Verifica che il messaggio contenga un
-   vero allegato PDF denominato `TESI_DeLucaMario_20261227.pdf`. Scarica
-   l’allegato dalla casella e confrontalo con il file fittizio originale usando
-   `cmp sample.PDF TESI_DeLucaMario_20261227.pdf`.
+1. Inserisci Mario come nome, De Luca come cognome, Thesis come tipo e
+   2026-12-27 come data. Allega un PDF fittizio denominato sample.PDF.
+   L’anteprima deve essere TESI_DeLucaMario_20261227.pdf.
+2. Spunta la casella dell’informativa, completa il CAPTCHA e invia. Controlla
+   che venga mostrata la conferma **Document submitted** con il collegamento
+   alla homepage.
+3. Controlla la casella destinataria e lo spam. Verifica che il messaggio
+   abbia oggetto TESI_DeLucaMario_20261227 e che contenga il PDF omonimo
+   come allegato effettivo. Scaricalo ed esegui
+   cmp sample.PDF TESI_DeLucaMario_20261227.pdf per confrontare i byte.
+4. Ripeti la prova con un PDF fittizio vicino a 5 MB per verificare la
+   consegna anche al limite del servizio. Prova anche un file oltre
+   5.000.000 byte e verifica che il sito lo rifiuti prima dell’invio.
 
-## Limiti tecnici
+## Limiti tecnici e privacy
 
-- I controlli JavaScript sui PDF possono essere aggirati. GitHub Pages non
-  fornisce un backend per convalidare gli upload lato server. La firma iniziale
-  da sola non dimostra che un PDF sia integro o privo di contenuti malevoli.
-- Il modulo richiede un browser con JavaScript e supporto per `File` e
-  l’assegnazione di `DataTransfer.files` al campo di caricamento.
-- Gli errori di rete, l’attivazione e il CAPTCHA sono gestiti nella scheda
-  aperta per FormSubmit. La scheda con il modulo non può leggere l’esito di
-  una pagina esterna. In caso di esito incerto, controlla la risposta prima
-  di ripetere l’invio, che può generare un duplicato. Chiudendo o ricaricando
-  il modulo si può perdere la selezione del file.
-- La conferma è una pagina statica accessibile anche tramite il suo URL. Il
-  reindirizzamento indica che il servizio ha completato il flusso di invio.
-  La ricezione dell’e-mail e del PDF va verificata nella casella destinataria.
+- I controlli JavaScript sui PDF possono essere aggirati. Jotform può limitare
+  estensione, numero e dimensione dei file accettati. Una firma PDF iniziale
+  valida non garantisce l’integrità o la sicurezza del documento.
+- Jotform applica un limite complessivo di 5 MB agli allegati delle notifiche
+  inviate dal mittente standard. Il piano gratuito prevede 100 MB di spazio
+  e 100 invii mensili.
+- Jotform conserva le richieste e i file nell’account. Prima della
+  pubblicazione, verifica quali utenti possono accedervi, le politiche di
+  conservazione e cancellazione, i servizi antispam coinvolti e l’informativa
+  da mostrare a chi invia i documenti.
+- La casella nel sito richiede la presa visione dell’informativa e Jotform
+  registra la risposta. La pagina di conferma segnala l’esito del flusso
+  di invio. La consegna dell’e-mail e del PDF va verificata nella casella
+  destinataria.
 
-## Privacy da verificare prima della pubblicazione
-
-L’informativa locale identifica il destinatario, la finalità, FormSubmit e
-Google reCAPTCHA. Nel repository non è presente una privacy policy del sito
-da collegare. Il titolare deve verificare e integrare l’informativa secondo
-il proprio trattamento effettivo, inclusi i seguenti punti.
-
-- Identità e contatti del titolare, finalità, base giuridica applicabile e
-  modalità per esercitare i diritti.
-- Ruoli e condizioni di FormSubmit, del fornitore della posta e di Google
-  reCAPTCHA, inclusi eventuali accordi, trasferimenti e impiego di cookie.
-- Tempi di conservazione, accessi e cancellazione dei dati e dei PDF nella
-  casella e presso i fornitori. FormSubmit documenta una conservazione di
-  30 giorni per le richieste nell’archivio e l’esclusione degli allegati da
-  tale archivio. Verifica le condizioni applicabili al trattamento completo.
-- Eventuali istruzioni a chi invia materiale confidenziale o documenti con
-  dati di terzi e integrazione con l’informativa generale se disponibile.
-
-La casella nel modulo registra soltanto la presa visione durante la
-compilazione. Il suo valore non è trasmesso con il modulo.
-
-[Condizioni e informativa di FormSubmit](https://formsubmit.co/privacy.pdf) ·
-[Documentazione sull’archivio](https://formsubmit.co/documentation)
+[Prezzi e quote Jotform](https://www.jotform.com/pricing/) ·
+[Informativa Jotform](https://www.jotform.com/privacy/)

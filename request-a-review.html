@@ -15,6 +15,14 @@
     />
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/style.css" />
+    <script
+      src="https://cdn.jotfor.ms/s/static/b1cfe6400ab/static/prototype.forms.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jotfor.ms/s/static/b1cfe6400ab/static/jotform.forms.js"
+      defer
+    ></script>
     <script src="js/request-a-review.js" defer></script>
   </head>
   <body>
@@ -75,26 +83,33 @@
       </header>
 
       <noscript><p>Enable JavaScript to validate and submit your PDF.</p></noscript>
+      <!-- Keep the action, formID and input names in sync with the Jotform Classic form. -->
       <form
         id="review-form"
-        action="https://formsubmit.co/michele.lorusso@studenti.consba.it"
+        action="https://submit.jotform.com/submit/263623252236049"
         method="post"
         enctype="multipart/form-data"
         target="_blank"
         rel="noopener"
       >
+        <input type="hidden" name="formID" value="263623252236049" />
+        <input type="hidden" name="simple_spc" value="263623252236049-263623252236049" />
+        <input type="hidden" name="uploadServerUrl" value="https://upload.jotform.com/upload" />
+        <input id="review-subject" type="hidden" name="q14_q14_textbox12" />
+        <input id="review-filename-field" type="hidden" name="q13_q13_textbox11" />
         <input
-          type="hidden"
-          name="_next"
-          value="https://84ky.github.io/document-submitted.html"
+          id="review-website"
+          type="text"
+          name="website"
+          hidden
+          tabindex="-1"
+          autocomplete="off"
         />
-        <input type="hidden" name="_url" value="https://84ky.github.io/request-a-review.html" />
-        <input type="hidden" name="_subject" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="Generated filename" />
-        <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" />
 
         <fieldset id="review-fields" class="review-fields" disabled>
+          <p id="review-availability" class="review-help" role="status">
+            Online submissions are temporarily unavailable.
+          </p>
           <p class="review-help">Fields marked with * are required.</p>
 
           <div class="review-grid">
@@ -102,7 +117,7 @@
               <label for="review-first-name">First name <span aria-hidden="true">*</span></label>
               <input
                 id="review-first-name"
-                name="First name"
+                name="q3_q3_textbox1"
                 type="text"
                 autocomplete="given-name"
                 required
@@ -112,7 +127,7 @@
               <label for="review-last-name">Last name <span aria-hidden="true">*</span></label>
               <input
                 id="review-last-name"
-                name="Last name"
+                name="q4_q4_textbox2"
                 type="text"
                 autocomplete="family-name"
                 required
@@ -120,7 +135,7 @@
             </div>
             <div class="review-field">
               <label for="review-type">Document type <span aria-hidden="true">*</span></label>
-              <select id="review-type" name="Document type" required>
+              <select id="review-type" name="q5_q5_dropdown3" required>
                 <option value="PAPER">Paper</option>
                 <option value="TESI">Thesis</option>
                 <option value="JOURNAL">Journal</option>
@@ -130,20 +145,20 @@
             </div>
             <div class="review-field">
               <label for="review-date">Document date <span aria-hidden="true">*</span></label>
-              <input id="review-date" name="Document date" type="date" required />
+              <input id="review-date" name="q6_q6_textbox4" type="date" required />
             </div>
           </div>
 
           <div class="review-field">
             <label for="review-notes">Notes</label>
-            <textarea id="review-notes" name="Notes" rows="4"></textarea>
+            <textarea id="review-notes" name="q7_q7_textarea5" rows="4"></textarea>
           </div>
           <div class="review-field">
             <label for="review-pdf">Upload PDF <span aria-hidden="true">*</span></label>
             <div class="review-upload">
               <input
                 id="review-pdf"
-                name="attachment"
+                name="q9_q9_fileupload7[]"
                 type="file"
                 accept=".pdf,application/pdf"
                 aria-describedby="review-pdf-help review-pdf-status"
@@ -152,7 +167,7 @@
               <span class="review-upload-button" aria-hidden="true">Choose PDF</span>
               <span id="review-selected-file" aria-hidden="true">No file selected</span>
             </div>
-            <p id="review-pdf-help" class="review-help">One PDF, up to 10 MB.</p>
+            <p id="review-pdf-help" class="review-help">One PDF, up to 5 MB.</p>
             <p id="review-pdf-status" class="review-pdf-status" aria-live="polite"></p>
           </div>
 
@@ -169,19 +184,54 @@
           <label class="review-privacy-check">
             <input
               id="review-privacy"
+              name="q11_q11_checkbox9[]"
               type="checkbox"
+              value="I have read the privacy notice."
               aria-describedby="review-privacy-notice"
               required
             />
             <span>I have read the privacy notice. <span aria-hidden="true">*</span></span>
           </label>
 
+          <div class="review-field">
+            <label for="input_16">Verification code <span aria-hidden="true">*</span></label>
+            <div class="review-captcha-controls">
+              <img
+                id="input_16_captcha"
+                alt="Jotform verification challenge"
+                width="150"
+                height="41"
+                hidden
+              />
+              <button id="review-captcha-reload" type="button" class="review-button">
+                New code
+              </button>
+            </div>
+            <input
+              id="input_16"
+              name="captcha"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              aria-describedby="review-captcha-status"
+              required
+            />
+            <input id="input_16_captcha_id" type="hidden" name="captcha_id" />
+            <p id="review-captcha-status" class="review-help" role="status"></p>
+          </div>
+
           <div class="review-actions">
-            <button type="submit" class="review-button" aria-describedby="review-submit-help">
+            <button
+              type="submit"
+              class="review-button"
+              aria-describedby="review-submit-help"
+              disabled
+            >
               Submit document
             </button>
-            <p id="review-submit-help" class="review-help">
-              Submit this form to open FormSubmit in a new tab. If it reports an error, you
+            <p id="review-submit-help" class="review-help" hidden>
+              Submit this form to open Jotform in a new tab. If it reports an error, you
               can retry here with the same entries.
             </p>
             <p id="review-submit-status" role="status"></p>
@@ -195,10 +245,11 @@
       <section class="review-privacy" aria-labelledby="review-privacy-title">
         <h2 id="review-privacy-title">Privacy notice</h2>
         <p id="review-privacy-notice">
-          Your form entries and PDF are sent through FormSubmit to Michele Lorusso’s
-          email inbox to handle your review request. FormSubmit uses Google reCAPTCHA
-          for spam protection. For details on the service, see the
-          <a href="https://formsubmit.co/privacy.pdf">FormSubmit privacy policy</a>.
+          When you submit this form, your entries and PDF are sent to Jotform, which
+          forwards the request to Michele Lorusso’s email inbox for review. Jotform
+          provides the spam protection challenge and stores submissions in the form
+          owner’s account. For details, see the
+          <a href="https://www.jotform.com/privacy/">Jotform privacy policy</a>.
         </p>
       </section>
     </main>

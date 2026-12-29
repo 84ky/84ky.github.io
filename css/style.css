@@ -871,6 +871,12 @@ html[data-theme='light'] .review-page {
   margin: 3px 0 0;
   accent-color: var(--lilac);
 }
+.review-captcha-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
 .review-actions {
   display: grid;
   justify-items: start;
