@@ -19,7 +19,7 @@
   const requiredMessages = new Map([
     [firstName, 'Enter your first name.'],
     [lastName, 'Enter your last name.'],
-    [documentType, 'Select Paper or Thesis.'],
+    [documentType, 'Select a document type.'],
     [documentDate, 'Enter a valid document date.'],
     [upload, 'Select one PDF to upload.'],
     [privacy, 'Confirm that you have read the privacy notice.'],
@@ -50,7 +50,6 @@
     const last = filenamePart(lastName.value);
     const type = documentType.value;
     const date = documentDate.value;
-    const validType = type === 'PAPER' || type === 'TESI';
     const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date);
 
     firstName.setCustomValidity(
@@ -59,13 +58,13 @@
     lastName.setCustomValidity(
       lastName.value && !last ? 'Enter a last name with letters.' : '',
     );
-    documentType.setCustomValidity(validType ? '' : requiredMessages.get(documentType));
+    documentType.setCustomValidity(type ? '' : requiredMessages.get(documentType));
     documentDate.setCustomValidity(
       date && !validDate ? 'Enter a date with a four-digit year.' : '',
     );
 
     const filename =
-      first && last && validType && validDate
+      first && last && type && validDate
         ? `${type}_${last}${first}_${date.replace(/-/g, '')}.pdf`
         : '';
     preview.value = filename || preview.defaultValue;

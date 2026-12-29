@@ -6,7 +6,9 @@ Il modulo è una pagina statica che usa HTML, CSS e JavaScript senza build. La d
 iniziale è quella locale del browser. L’anteprima si aggiorna durante la
 compilazione e usa la data selezionata. Nome e cognome vengono normalizzati
 solo per il nome del file, mentre il corpo dell’e-mail mantiene i valori
-inseriti. Il tipo viene trasmesso come `PAPER` o `TESI`.
+inseriti. I tipi Paper, Thesis, Journal, Article e Abstract sono trasmessi come
+`PAPER`, `TESI`, `JOURNAL`, `ARTICLE` e `ABSTRACT`. Lo stesso valore
+compare all’inizio del nome del PDF e dell’oggetto dell’e-mail.
 
 Il browser verifica che sia selezionato un solo PDF, controlla il nome, il tipo
 MIME quando disponibile, i primi cinque byte e la dimensione, fino a
@@ -43,10 +45,12 @@ già memorizzata dal browser.
    pubblico. Pubblica i file dalla sorgente configurata in **Settings → Pages**.
    Il repository `84ky/84ky.github.io` identifica un sito utente alla radice.
    Visita la pagina pubblicata e verifica l’URL indicato in Pages.
-2. Controlla che il campo `_next` punti a
-   `https://84ky.github.io/document-submitted.html`. Se in **Settings → Pages**
-   risulta un dominio personalizzato o il sito viene spostato in una sottocartella,
-   usa l’URL pubblico completo della pagina di conferma, compreso il percorso.
+2. Controlla che `_url` contenga l’indirizzo pubblico del modulo
+   (`https://84ky.github.io/request-a-review.html`) e che `_next` punti a
+   `https://84ky.github.io/document-submitted.html`. Il campo `_url` comunica
+   a FormSubmit il percorso completo anche quando il browser trasmette solo
+   il dominio nell’header `Referer`. Se cambia il dominio o il percorso di
+   pubblicazione, aggiorna entrambi i campi con gli URL pubblici completi.
 3. Apri **Request a review** dal sito pubblicato e invia un PDF fittizio privo
    di dati reali. Completa il CAPTCHA se richiesto. Se il modulo richiede
    l’attivazione, apri il messaggio ricevuto da FormSubmit nella casella
@@ -58,6 +62,21 @@ già memorizzata dal browser.
 [Documentazione FormSubmit](https://formsubmit.co/documentation) ·
 [Guida FormSubmit](https://formsubmit.co/help) ·
 [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+
+### Errore HTTP 500
+
+Per provare l’invio, apri la [pagina pubblica di Request a review](https://84ky.github.io/request-a-review.html),
+compila il modulo con dati fittizi, allega un PDF di prova e usa
+**Submit document**. Il browser invia il POST multipart all’indirizzo
+configurato in `action`. Aprire `action` dalla barra degli indirizzi genera
+una richiesta GET. La pagina **Form should POST** di FormSubmit invita a
+usare il modulo per provare l’invio.
+
+Se il 500 compare dopo **Submit document**, torna alla scheda del modulo. I
+dati e il PDF sono ancora disponibili. In caso di errore persistente durante
+il POST o il CAPTCHA, segnala a FormSubmit l’URL pubblico del modulo, l’ora
+e la fase in cui compare l’errore. Usa dati fittizi per riprodurlo.
+[Supporto FormSubmit](https://formsubmit.co/support)
 
 ### Uso dell’identificativo anonimo
 

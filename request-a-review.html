@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Submit an academic paper or thesis for review." />
+    <meta name="description" content="Submit an academic document for review." />
     <meta name="theme-color" content="#0c0c0f" />
     <title>Request a review — Michele Lorusso</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -69,7 +69,7 @@
       <header class="review-heading">
         <h1>Request a review</h1>
         <p>
-          Use the form below to submit an academic paper or thesis for review. Please
+          Use the form below to submit an academic document for review. Please
           provide the requested information and upload your document in PDF format.
         </p>
       </header>
@@ -88,6 +88,7 @@
           name="_next"
           value="https://84ky.github.io/document-submitted.html"
         />
+        <input type="hidden" name="_url" value="https://84ky.github.io/request-a-review.html" />
         <input type="hidden" name="_subject" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="Generated filename" />
@@ -122,6 +123,9 @@
               <select id="review-type" name="Document type" required>
                 <option value="PAPER">Paper</option>
                 <option value="TESI">Thesis</option>
+                <option value="JOURNAL">Journal</option>
+                <option value="ARTICLE">Article</option>
+                <option value="ABSTRACT">Abstract</option>
               </select>
             </div>
             <div class="review-field">
@@ -177,7 +181,8 @@
               Submit document
             </button>
             <p id="review-submit-help" class="review-help">
-              FormSubmit opens in a new tab. Your entries stay here if you need to retry.
+              Submit this form to open FormSubmit in a new tab. If it reports an error, you
+              can retry here with the same entries.
             </p>
             <p id="review-submit-status" role="status"></p>
             <button type="button" class="review-button" id="review-retry" hidden>
